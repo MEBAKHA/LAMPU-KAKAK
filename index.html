@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bright brotsis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #222;
+      color: white;
+      font-family: sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 20px;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    .btn-hidup {
+      background-color: gold;
+      color: black;
+    }
+    .btn-mati {
+      background-color: #333;
+      color: white;
+    }
+    .box {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      font-size: 5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+      overflow: hidden;
+      background-color: rgba(0,0,0,0.6); /* default: mati */
+      transition: background-color 0.4s ease;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+ <!-- ...existing code... -->
+<div class="container">
+  <div class="box" id="lampu">
+    <h1 id="manusia">🧔</h1>
+  </div>
+  <div id="skor" style="font-size:2rem; font-weight:bold;">Skor: 0</div>
+  <div class="buttons">
+    <button class="btn-hidup" onclick="hidup()">Lampu Hidup</button>
+    <button class="btn-mati" onclick="mati()">Lampu Mati</button>
+  </div>
+</div>
+<!-- ...existing code... -->
+<div class="container">
+  <div class="box" id="lampu">
+    <h1 id="manusia">🧔</h1>
+  </div>
+  <div id="skor" style="font-size:2rem; font-weight:bold;">Skor: 0</div>
+  <div id="rekor" style="font-size:1.2rem;">Rekor: 0</div>
+  <div id="rank" style="font-size:1.2rem;">Rank: Newbie</div>
+  <div class="buttons">
+    <button class="btn-hidup" onclick="hidup()">Lampu Hidup</button>
+    <button class="btn-mati" onclick="mati()">Lampu Mati</button>
+  </div>
+</div>
+<!-- ...existing code... -->
+<script>
+  const lampu = document.getElementById("lampu");
+  const manusia = document.getElementById("manusia");
+  const skorEl = document.getElementById("skor");
+  const rekorEl = document.getElementById("rekor");
+  const rankEl = document.getElementById("rank");
+  let skor = 0;
+  let rekor = localStorage.getItem("rekorLampu") || 0;
+
+  function updateRank(skor) {
+    if (skor < 10) return "Newbie";
+    if (skor < 20) return "Beginner";
+    if (skor < 50) return "Intermediate";
+    if (skor < 100) return "Pro";
+    return "Legend";
+  }
+
+  function updateUI() {
+    skorEl.innerHTML = "Skor: " + skor;
+    rekorEl.innerHTML = "Rekor: " + rekor;
+    rankEl.innerHTML = "Rank: " + updateRank(skor);
+  }
+
+  function hidup() {
+    lampu.style.backgroundColor = "rgba(255, 255, 0, 0.4)";
+    manusia.innerHTML = "🧔";
+    skor++;
+    if (skor > rekor) {
+      rekor = skor;
+      localStorage.setItem("rekorLampu", rekor);
+    }
+    skorEl.style.color = "gold";
+    updateUI();
+  }
+  function mati() {
+    lampu.style.backgroundColor = "rgba(0,0,0,0.6)";
+    manusia.innerHTML = "👦🏿";
+    skor++;
+    if (skor > rekor) {
+      rekor = skor;
+      localStorage.setItem("rekorLampu", rekor);
+    }
+    skorEl.style.color = "#333";
+    updateUI();
+  }
+
+  // Inisialisasi tampilan saat pertama kali
+  updateUI();
+</script>
+<!-- ...existing code... -->
+
+</script>
+    
+  </script>
+</body>
+</html>
